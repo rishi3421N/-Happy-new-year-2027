@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Year 2027 • Friends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#30205a,#100e28 55%,#080b18);color:#fff;font:16px system-ui,sans-serif;text-align:center;overflow-x:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;max-width:780px;margin:auto;padding:40px 18px 60px}.eyebrow{color:#ffda82;letter-spacing:.22em;font-size:12px;font-weight:700}h1{font-size:clamp(42px,9vw,84px);line-height:1.04;margin:16px 0;background:linear-gradient(120deg,#fff2bf,#ffc75b,#ff83c5);color:transparent;background-clip:text}p{line-height:1.6;color:#e2def1}.clock{display:flex;justify-content:center;gap:9px;margin:24px auto}.unit{background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;padding:12px 8px;min-width:64px}.unit b{display:block;font-size:26px;color:#ffdb85;font-variant-numeric:tabular-nums}.unit small{color:#c9c4db}.panel{background:#ffffff0b;border:1px solid #ffffff26;border-radius:22px;padding:22px;margin:22px 0;backdrop-filter:blur(8px)}button{cursor:pointer;border:0;border-radius:30px;padding:13px 22px;font:inherit;font-weight:650;color:#20132c;background:linear-gradient(110deg,#ffdc86,#ff9fce);transition:transform .2s}button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid white;outline-offset:3px}.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gift{border-radius:16px;background:#ffffff12;border:1px solid #ffffff30;color:white;padding:16px 6px}.gift span{display:block;font-size:38px;margin-bottom:8px}.gift.open{background:#4b3264;border-color:#ffcb78}#reveal{min-height:64px;color:#ffe5a6}h2{font-size:23px;margin:0 0 12px}.muted{font-size:13px;color:#bcb6d3}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}footer{color:#aaa3c3;font-size:13px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><canvas id="sky" aria-hidden="true"></canvas><main>
+<div class="eyebrow">A LITTLE SURPRISE FOR MY FRIENDS</div>
+<h1>Happy New Year<br>2027 ✨</h1>
+<p>One more year of memories, and a whole new chapter ahead.</p>
+<div class="clock" id="clock" aria-label="Countdown to 2027"></div>
+<button id="celebrate">🎆 Celebrate!</button>
+<section class="panel"><h2>💌 A message for you</h2><p>Dear friends,<br>Thank you for the laughter, the random conversations and all the memories we made in 2026. May 2027 bring you happiness, success and many more unforgettable moments. Here's to another amazing year of friendship!</p></section>
+<section class="panel"><h2>🎁 Open your surprises</h2><p class="muted">Tap each gift to reveal a message.</p>
+<div class="gifts"><button class="gift" data-i="0"><span>🎁</span>Gift 1</button><button class="gift" data-i="1"><span>🎁</span>Gift 2</button><button class="gift" data-i="2"><span>🎁</span>Gift 3</button></div>
+<p id="reveal" aria-live="polite">Your surprise is waiting!</p></section>
+<section class="panel"><h2>🏆 Friendship awards</h2><p>For the best meme sharers, late-night talkers and partners in fun — this year belongs to you!</p></section>
+<footer>Made with good wishes for 2027 ✨</footer></main>
+<script>
+const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+const clock=document.getElementById('clock');
+function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));if(!s){clock.innerHTML='<div class="unit"><b>2027 is here!</b></div>';return}let vals=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];clock.innerHTML=vals.map((v,i)=>'<div class="unit"><b>'+String(v).padStart(2,'0')+'</b><small>'+['Days','Hours','Minutes','Seconds'][i]+'</small></div>').join('')}
+tick();setInterval(tick,1000);
+const messages=['🌟 May your 2027 be filled with opportunities and happiness!','😂 Friendship rule for 2027: more laughter, fewer boring days!','🚀 Wishing you success in everything you work towards this year!'];
+document.querySelectorAll('.gift').forEach(b=>b.addEventListener('click',()=>{b.classList.add('open');b.querySelector('span').textContent='🎉';document.getElementById('reveal').textContent=messages[Number(b.dataset.i)];burst()}));
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,particles=[];
+function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}resize();addEventListener('resize',resize);
+function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let x=w*(.15+Math.random()*.7),y=h*(.12+Math.random()*.4),hue=Math.random()*360;for(let i=0;i<75;i++){let a=Math.random()*Math.PI*2,v=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:45+Math.random()*30,hue:hue+Math.random()*35})}}
+function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.fillStyle='hsla('+p.hue+',95%,70%,'+Math.min(1,p.life/25)+')';ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}requestAnimationFrame(frame)}frame();
+document.getElementById('celebrate').addEventListener('click',()=>{burst();setTimeout(burst,250);setTimeout(burst,500)});
+</script></body></html>
